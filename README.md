@@ -8,6 +8,7 @@ Needs Python 3. Run `autopatch.bat` (Windows) or `python3 autopatch.py`. Images 
 No flasher is included.
 
 ## Images
+
 | File | Powers up as | Modes |
 |---|---|---|
 | **multimode.bin** | Switch Pro Controller | Switch Pro, DualShock 4, Xbox 360, Steam |
@@ -20,11 +21,11 @@ A = Switch, B = DualShock 4 (multimode images only), X = Xbox 360, Y = Steam.
 Replugging returns to the image's power-up mode.
 
 ## Status
-- Steam and Xbox 360 on PC: working on real hardware (steam-boot).
-- Switch OLED: confirmed with an earlier boot-as-Switch build. The images here have not been reconfirmed on the console.
-- multimode.bin: passes emulator tests only, not yet tried on hardware.
-- **Possible bug:** on an earlier boot-as-Switch build, Xbox mode failed to enumerate after Switch mode. It passes in the emulator now, but is not confirmed on hardware. If Xbox fails, flash a steam-boot image and replug before switching.
-- DualShock 4: PC only (no PS4 console support, no authentication). No touchpad or touchpad click; the right pad acts as the right stick. The device name still reads "Steam Controller", and calibration/info requests are answered with zeros.
+- **PC:** Steam, Xbox 360, and DualShock 4 modes are confirmed working on real hardware (including switching to Xbox 360 mode from boot-as-Switch builds).
+- **Nintendo Switch OLED:** Confirmed working with boot-as-Switch builds (`multimode.bin` / `switch-boot.bin`).
+- **Xbox 360 console:** Should work, though not yet verified on real hardware.
+- **PS4 console:** Not supported (PC only, no console authentication).
+- **DualShock 4 details:** No touchpad or touchpad click; the right pad acts as the right stick. The device name still reads "Steam Controller", and calibration/info requests are answered with zeros.
 - No rumble or gyro. USB suspend is disabled, so the PC may not be woken by the dongle.
 - The modes imitate Microsoft, Nintendo and Sony USB identities. For personal interoperability testing.
 
