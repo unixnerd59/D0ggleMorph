@@ -41,7 +41,7 @@ def build(module,boot_switch,stock):
 src=find(); stock=src.read_bytes(); print('stock image:',src)
 out=HERE/'out'; out.mkdir(exist_ok=True)
 (out/'stock-d0ggle.bin').write_bytes(stock)
-for name,mod,sw in (('steam-boot.bin','patch',False),('switch-boot.bin','patch',True),('ps4-experimental.bin','patch_ps4',False)):
+for name,mod,sw in (('steam-boot.bin','patch',False),('switch-boot.bin','patch',True),('multimode.bin','patch_ps4',True),('multimode-steam-boot.bin','patch_ps4',False)):
     img=build(mod,sw,stock); (out/name).write_bytes(img)
     print(f'{name:22} {len(img)} bytes  {hashlib.sha256(img).hexdigest()[:16]}')
 print('Done. Keep stock-d0ggle.bin for restoring.')

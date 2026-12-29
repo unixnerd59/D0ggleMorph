@@ -111,7 +111,7 @@ def spi_table():
     return bytes(t)
 
 import os
-BOOT_SWITCH=False
+BOOT_SWITCH=os.environ.get('BOOT_SWITCH','1')=='1'   # power up as the Switch pad
 def usbstr(t): return bytes([2+2*len(t),3])+t.encode('utf-16le')
 SMAKER,SPRODUCT=usbstr('Nintendo Co., Ltd.'),usbstr('Pro Controller')
 
